@@ -1,10 +1,11 @@
 # How do I fix missing dates and captions on photos from Google Takeout, Instagram or Snapchat?
 
-Two free Python scripts and one ExifTool command that work on the unzipped export, on your own computer.
+Three free Python scripts and one ExifTool command that work on the unzipped export, on your own computer.
 
 | Your export | What is wrong | Use |
 |---|---|---|
 | Snapchat Memories | captions and stickers are in a separate `-overlay.png` | `snapchat_merge_captions.py` |
+| Snapchat Memories | photos and videos carry the wrong date, and no place | `snapchat_dates.py` |
 | Instagram data download (JSON format) | photos have no date | `instagram_restore_dates.py` |
 | Google Takeout (Google Photos) | the date is in a `.json` file beside the photo | `google-takeout-exiftool.txt` |
 
@@ -14,7 +15,8 @@ The picture shows made-up test files and a Snapchat caption put back.
 
 ## Install
 
-- Snapchat: [Python](https://www.python.org/downloads/) and Pillow (`pip install pillow`).
+- Snapchat captions: [Python](https://www.python.org/downloads/) and Pillow (`pip install pillow`).
+- Snapchat dates: Python and [ExifTool](https://exiftool.org/); [ffmpeg](https://ffmpeg.org/download.html) for captions on videos.
 - Instagram: [Python](https://www.python.org/downloads/) and [ExifTool](https://exiftool.org/).
 - Google Takeout: [ExifTool](https://exiftool.org/).
 
@@ -23,6 +25,10 @@ The picture shows made-up test files and a Snapchat caption put back.
 Work on a copy of your export. Unzip all parts into one folder first.
 
 **Snapchat:** save `snapchat_merge_captions.py` in the unzipped folder and run `python snapchat_merge_captions.py`. It keeps your originals and writes `...-merged.jpg` beside them.
+
+**Snapchat dates:** when you request the export, switch on "Export JSON files" if you see it, so that `memories_history.json` is in the download. Save `snapchat_dates.py` in the same unzipped folder and run `python snapchat_dates.py`, after the captions script. It writes copies into a new folder, `finished`, with the date and place set, the merged photo where there is one, and captions drawn onto videos. Your files stay as they are. The files it could not caption, or had to give the time 12:00, are named at the end.
+
+From January 2027 Snapchat archives Memories more than a year old beyond your oldest 5GB; they are not deleted and can still be downloaded. [The whole way, step by step, with pictures](https://tanglement.ai/export-fixer/snapchat-memories-storage-limit/?utm_source=github&utm_medium=readme&utm_campaign=release-1229).
 
 **Instagram:** ask for the download in JSON format, save `instagram_restore_dates.py` in the unzipped folder and run `python instagram_restore_dates.py`.
 
@@ -36,7 +42,8 @@ Older exports name the sidecar `photo.jpg.json`: replace `%F.supplemental-metada
 
 ## Limits
 
-- Snapchat script: photos only, not videos. It does not set the date of the merged copy.
+- Snapchat captions script: photos only. It does not set the date of the merged copy; `snapchat_dates.py` does that.
+- Snapchat dates script: only files named by Snapchat with a date and `-main` (`2023-07-21_...-main.jpg`, `.jpeg`, `.mp4` or `.mov`). It needs `memories_history.json`. Where that list does not say which entry belongs to a file, the file gets the day from its name and 12:00 as the time. Times are written in your computer's time zone.
 - Instagram script: the date written is when you posted, not necessarily when the photo was taken. It matches files by name and rewrites them in place.
 - Takeout command: JPG files whose JSON file has the full name; cut-off and numbered names are reported as not found. It rewrites the files in place, with times in your computer's time zone.
 
