@@ -1,13 +1,13 @@
 # How do I fix missing dates and captions on photos from Google Takeout, Instagram or Snapchat?
 
-Three free Python scripts and one ExifTool command that work on the unzipped export, on your own computer.
+Four free Python scripts and one ExifTool command that work on the unzipped export, on your own computer.
 
 | Your export | What is wrong | Use |
 |---|---|---|
 | Snapchat Memories | captions and stickers are in a separate `-overlay.png` | `snapchat_merge_captions.py` |
 | Snapchat Memories | photos and videos carry the wrong date, and no place | `snapchat_dates.py` |
 | Instagram data download (JSON format) | photos have no date | `instagram_restore_dates.py` |
-| Google Takeout (Google Photos) | the date is in a `.json` file beside the photo | `google-takeout-exiftool.txt` |
+| Google Takeout (Google Photos) | the date is in a `.json` file beside the photo | `takeout_dates.py`, or the one command in `google-takeout-exiftool.txt` |
 
 ![Three pictures: a photo without its caption, the caption alone on black, and the merged photo](docs/snapchat-before-after.jpg)
 
@@ -18,7 +18,7 @@ The picture shows made-up test files and a Snapchat caption put back.
 - Snapchat captions: [Python](https://www.python.org/downloads/) and Pillow (`pip install pillow`).
 - Snapchat dates: Python and [ExifTool](https://exiftool.org/); [ffmpeg](https://ffmpeg.org/download.html) for captions on videos.
 - Instagram: [Python](https://www.python.org/downloads/) and [ExifTool](https://exiftool.org/).
-- Google Takeout: [ExifTool](https://exiftool.org/).
+- Google Takeout: [ExifTool](https://exiftool.org/); Python for `takeout_dates.py`.
 
 ## Use
 
@@ -32,7 +32,9 @@ From January 2027 Snapchat archives Memories more than a year old beyond your ol
 
 **Instagram:** ask for the download in JSON format, save `instagram_restore_dates.py` in the unzipped folder and run `python instagram_restore_dates.py`.
 
-**Google Takeout:** open a terminal in the folder that holds `Takeout` and run, on one line:
+**Google Takeout, the script:** unzip all parts, save `takeout_dates.py` in the folder that holds `Takeout` and run `python takeout_dates.py`. It copies every photo and video into a new folder, `finished`, and writes the date from the matching `.json` file into the copy. It also matches names that Google cut short, numbered copies such as `photo(1).jpg`, edited copies (`-edited`), videos, the video half of a live photo, and a `.json` that sits in another part of the download. Files it could not date are listed at the end with the reason. Your export stays as it is.
+
+**Google Takeout, one command:** for plain JPG files you do not need the script. Open a terminal in the folder that holds `Takeout` and run, on one line:
 
 ```
 exiftool -r -d %s -tagsFromFile "%d/%F.supplemental-metadata.json" "-DateTimeOriginal<PhotoTakenTimeTimestamp" "-FileModifyDate<PhotoTakenTimeTimestamp" -ext jpg -overwrite_original Takeout
@@ -47,6 +49,7 @@ Older exports name the sidecar `photo.jpg.json`: replace `%F.supplemental-metada
 - Snapchat captions script: photos only. It does not set the date of the merged copy; `snapchat_dates.py` does that.
 - Snapchat dates script: only files named by Snapchat with a date and `-main` (`2023-07-21_...-main.jpg`, `.jpeg`, `.mp4` or `.mov`). It needs `memories_history.json`. Where that list does not say which entry belongs to a file, the file gets the day from its name and 12:00 as the time. Times are written in your computer's time zone.
 - Instagram script: the date written is when you posted, not necessarily when the photo was taken. It matches files by name and rewrites them in place.
+- Takeout script: dates only, no places. The date is the one Google Photos has, written in your computer's time zone; it replaces a camera's own date in the copy. Where two `.json` files with different dates fit one name, it does not guess. AVI, MKV and BMP files get the file date only. It needs free space for a second copy of your photos.
 - Takeout command: JPG files whose JSON file has the full name; cut-off and numbered names are reported as not found. It rewrites the files in place, with times in your computer's time zone.
 
 ## License

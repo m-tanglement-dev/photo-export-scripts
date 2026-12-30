@@ -1,1 +1,1 @@
-exiftool -r -d %s -tagsFromFile "%d/%F.supplemental-metadata.json" "-DateTimeOriginal<PhotoTakenTimeTimestamp" "-FileModifyDate<PhotoTakenTimeTimestamp" "-GPSLatitude*<GeoDataLatitude" "-GPSLongitude*<GeoDataLongitude" -ext jpg -overwrite_original Takeout
+exiftool -r -d %s -tagsFromFile "%d/%F.supplemental-metadata.json" "-DateTimeOriginal<PhotoTakenTimeTimestamp" "-FileModifyDate<PhotoTakenTimeTimestamp" -ext jpg -overwrite_original Takeout
