@@ -35,8 +35,10 @@ From January 2027 Snapchat archives Memories more than a year old beyond your ol
 **Google Takeout:** open a terminal in the folder that holds `Takeout` and run, on one line:
 
 ```
-exiftool -r -d %s -tagsFromFile "%d/%F.supplemental-metadata.json" "-DateTimeOriginal<PhotoTakenTimeTimestamp" "-FileModifyDate<PhotoTakenTimeTimestamp" "-GPSLatitude*<GeoDataLatitude" "-GPSLongitude*<GeoDataLongitude" -ext jpg -overwrite_original Takeout
+exiftool -r -d %s -tagsFromFile "%d/%F.supplemental-metadata.json" "-DateTimeOriginal<PhotoTakenTimeTimestamp" "-FileModifyDate<PhotoTakenTimeTimestamp" -ext jpg -overwrite_original Takeout
 ```
+
+It writes dates only. Google notes latitude 0, longitude 0 for photos without a place, so places are left alone. All steps with pictures, cut-off names, edited copies and videos: [copy every command here](https://tanglement.ai/export-fixer/google-takeout-exiftool-commands/?utm_source=github&utm_medium=readme&utm_campaign=takeout-1229).
 
 Older exports name the sidecar `photo.jpg.json`: replace `%F.supplemental-metadata.json` with `%F.json`.
 
