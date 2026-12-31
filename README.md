@@ -1,5 +1,7 @@
 # How do I fix missing dates and captions on photos from Google Takeout, Instagram or Snapchat?
 
+**In your browser, nothing to install: [ExportFixer](https://tanglement.ai/export-fixer/?utm_source=github&utm_medium=readme&utm_campaign=places-1231), 500 files free.**
+
 Four free Python scripts and one ExifTool command that work on the unzipped export, on your own computer.
 
 | Your export | What is wrong | Use |
